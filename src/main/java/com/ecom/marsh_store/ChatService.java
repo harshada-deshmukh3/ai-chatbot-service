@@ -55,15 +55,20 @@ public class ChatService {
 
     public String answerUserQuery(String question) {
         // 1. Question --> vector
-        //2. similrity search in our vector db
+        //2. similarity search in our vector db
         //3. top 4 results fetch
 
         List<Document> relevantChunks = vectorStore.similaritySearch(
                 SearchRequest.builder()
                         .query(question)
                         .topK(4)
+                        .similarityThreshold(0.8)      //similarity threshold
                         .build()
         );
+
+        if(relevantChunks.isEmpty()){
+            return "Sorry! we did not find any relevant information regarding your query";
+        }
 
         StringBuilder context = new StringBuilder();
 
